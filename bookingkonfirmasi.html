@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Booking Confirmation</title>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+            extend: {
+                colors: {
+                    "primary": "#0d0df2",
+                    "background-light": "#f5f5f8",
+                    "background-dark": "#101022",
+                    "surface-dark": "#1a1a2e",
+                    "surface-light": "#ffffff",
+                },
+                fontFamily: {
+                    "display": ["Spline Sans", "sans-serif"]
+                },
+                borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+            },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen flex flex-col items-center justify-center antialiased overflow-hidden selection:bg-primary selection:text-white">
+<!-- Top Navigation Area (iOS Style) -->
+<div class="fixed top-0 left-0 w-full z-10 px-4 pt-12 pb-2 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md flex items-center justify-between">
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-white">arrow_back</span>
+</button>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold">Confirmation</h2>
+<div class="w-10"></div> <!-- Spacer for balance -->
+</div>
+<!-- Main Content Scroll Area -->
+<main class="w-full max-w-md flex-1 flex flex-col pt-24 pb-32 px-5 overflow-y-auto no-scrollbar">
+<!-- Success Animation / Header -->
+<div class="flex flex-col items-center mb-8">
+<div class="relative flex items-center justify-center size-20 rounded-full bg-primary/20 mb-6">
+<div class="absolute inset-0 rounded-full bg-primary/20 animate-ping opacity-75"></div>
+<span class="material-symbols-outlined text-primary text-4xl font-bold">check</span>
+</div>
+<h1 class="text-slate-900 dark:text-white text-3xl font-bold text-center leading-tight mb-2">Booking Confirmed!</h1>
+<p class="text-slate-500 dark:text-slate-400 text-base text-center max-w-[80%]">Your parking slot is reserved successfully.</p>
+</div>
+<!-- Digital Ticket Card -->
+<div class="relative w-full bg-surface-light dark:bg-surface-dark rounded-xl p-0 overflow-hidden shadow-xl dark:shadow-none border border-slate-200 dark:border-white/5 group">
+<!-- Top Decoration Gradient -->
+<div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-primary to-blue-400"></div>
+<!-- Ticket Content -->
+<div class="p-6 flex flex-col gap-6">
+<!-- Header of Ticket -->
+<div class="flex justify-between items-start">
+<div class="flex flex-col">
+<span class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Status</span>
+<div class="inline-flex items-center gap-1.5 bg-green-500/10 text-green-600 dark:text-green-400 px-3 py-1 rounded-full w-fit">
+<span class="material-symbols-outlined text-sm font-bold">verified</span>
+<span class="text-sm font-bold">Reserved</span>
+</div>
+</div>
+<div class="flex flex-col items-end text-right">
+<span class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Slot Number</span>
+<span class="text-3xl font-bold text-primary">B-12</span>
+</div>
+</div>
+<!-- Divider with Ticket Cutouts -->
+<div class="relative flex items-center justify-center my-2">
+<div class="w-full h-px bg-slate-200 dark:bg-white/10 border-t border-dashed border-slate-300 dark:border-slate-600"></div>
+<div class="absolute -left-8 size-6 bg-background-light dark:bg-background-dark rounded-full"></div>
+<div class="absolute -right-8 size-6 bg-background-light dark:bg-background-dark rounded-full"></div>
+</div>
+<!-- Info Grid -->
+<div class="grid grid-cols-2 gap-y-6 gap-x-4">
+<div class="flex flex-col">
+<div class="flex items-center gap-2 mb-1 text-slate-400">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span class="text-xs font-semibold uppercase tracking-wider">Date</span>
+</div>
+<span class="text-slate-900 dark:text-white font-medium">Oct 24, 2023</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2 mb-1 text-slate-400">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="text-xs font-semibold uppercase tracking-wider">Time</span>
+</div>
+<span class="text-slate-900 dark:text-white font-medium">10:00 - 12:00</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2 mb-1 text-slate-400">
+<span class="material-symbols-outlined text-[18px]">directions_car</span>
+<span class="text-xs font-semibold uppercase tracking-wider">Vehicle</span>
+</div>
+<span class="text-slate-900 dark:text-white font-medium">XYZ-1234</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2 mb-1 text-slate-400">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+<span class="text-xs font-semibold uppercase tracking-wider">Price</span>
+</div>
+<span class="text-slate-900 dark:text-white font-medium">$4.50</span>
+</div>
+</div>
+<!-- QR Code Section -->
+<div class="mt-2 flex flex-col items-center justify-center bg-white p-4 rounded-lg shadow-inner">
+<div class="size-32 bg-contain bg-center bg-no-repeat" data-alt="QR Code for parking confirmation" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCvw6Ju9Y63uQX0KneJ0yyhOfdCdRhu1WdGuvtWlBNxcNczg4hIuPZ4u2AtSgwQtOwPn9gKbd3hi8hN16KwhZbArY8KAAeveqrVn-6rFMHBD-E1Fe0afrimNLMmOU3Wq63ig2BngsKIQz6HpbUoc1_KzyAsrfZZWqppud8fApL6H91RvDy4b0zVqXrfWe6F7fzxkjLQHdGzsK2cm6bylC4P-Ccktf2Gc6hRkyH6Dow_6CEe919GLF2LlyTxGt7DNinrDYIJJWMW_NI');"></div>
+<p class="mt-3 text-xs font-mono text-slate-500 tracking-widest">ID: #PK-9928</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Fixed Bottom Action Bar -->
+<div class="fixed bottom-0 left-0 w-full bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-xl border-t border-slate-200 dark:border-white/5 p-4 pb-8 z-20 flex flex-col gap-3 max-w-md mx-auto right-0">
+<button class="w-full bg-primary hover:bg-blue-700 text-white font-semibold py-4 px-6 rounded-full flex items-center justify-center gap-2 transition-all shadow-lg shadow-primary/25 active:scale-95">
+<span class="material-symbols-outlined">near_me</span>
+            Navigate to Slot
+        </button>
+<button class="w-full bg-transparent hover:bg-slate-200 dark:hover:bg-white/5 text-slate-700 dark:text-slate-300 font-semibold py-4 px-6 rounded-full transition-colors active:scale-95">
+            Back to Home
+        </button>
+</div>
+</body></html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smart Campus Parking Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d0df2",
+                        "background-light": "#f5f5f8",
+                        "background-dark": "#101022",
+                        "success": "#00ff9d",
+                        "error": "#ff2e2e",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display h-screen flex justify-center overflow-hidden">
+<!-- Mobile Container -->
+<div class="w-full max-w-md h-full bg-background-light dark:bg-background-dark relative flex flex-col overflow-y-auto">
+<!-- Header Section -->
+<header class="sticky top-0 z-10 bg-background-light dark:bg-background-dark bg-opacity-95 backdrop-blur-sm pt-6 px-6 pb-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-cover bg-center border-2 border-white/10" data-alt="Portrait of a student smiling" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC8QKnGei97_INVZadJls9wvBpWhPxH2TXfs8-RJ22kMEf4DPgAOyKj8QZ4CAYnGRkFxq784OF5fNCnze24fOS-z8FSet8F-Ghh99D72R3M_UZ86DIbiMEWzLykw01_I5uaiVgbF340s6_zd5PjjCdGYzgsYgT9zE4pEvOas21IkWnLgzpMabKflN870doX88WdPQPVmHRwxq5lTE7w3KeOYvg6XGcRlzp0yAK3OdFgDwQgMoR1fV7Z84-3IMvVIbriR42oox-SMXw');"></div>
+<div>
+<p class="text-xs text-gray-500 dark:text-gray-400 font-medium">Welcome back,</p>
+<h2 class="text-gray-900 dark:text-white text-lg font-bold leading-tight">Alex Mitchell</h2>
+</div>
+</div>
+<button class="relative flex h-10 w-10 items-center justify-center rounded-full bg-white dark:bg-[#1c1c36] text-gray-900 dark:text-white shadow-sm border border-gray-100 dark:border-white/5">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+<span class="absolute top-2 right-2.5 h-2 w-2 rounded-full bg-primary ring-2 ring-white dark:ring-[#1c1c36]"></span>
+</button>
+</div>
+<!-- Live Badge -->
+<div class="mt-6 flex items-center justify-between">
+<div class="inline-flex h-8 items-center gap-2 rounded-full bg-[#1c1c36] border border-white/5 pl-2 pr-4 shadow-sm">
+<span class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-error opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-error"></span>
+</span>
+<p class="text-white text-xs font-semibold tracking-wide uppercase">Live IoT Data</p>
+</div>
+<p class="text-xs text-gray-500 dark:text-gray-400">Updated: Just now</p>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-6 py-6 flex flex-col gap-6">
+<!-- Hero Availability Card -->
+<section class="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-b from-[#1c1c36] to-[#16162c] border border-white/5 p-8 text-center shadow-lg">
+<!-- Background decorative elements -->
+<div class="absolute top-0 right-0 -mr-16 -mt-16 h-64 w-64 rounded-full bg-primary/10 blur-3xl"></div>
+<div class="absolute bottom-0 left-0 -ml-16 -mb-16 h-64 w-64 rounded-full bg-success/5 blur-3xl"></div>
+<div class="relative z-10 flex flex-col items-center">
+<h3 class="text-gray-400 text-sm font-medium uppercase tracking-wider mb-2">Total Availability</h3>
+<!-- Circular Chart Representation -->
+<div class="relative flex items-center justify-center w-48 h-48 my-4">
+<svg class="transform -rotate-90 w-full h-full">
+<circle class="text-gray-800" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary drop-shadow-[0_0_10px_rgba(13,13,242,0.5)]" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-dasharray="552" stroke-dashoffset="400" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="text-6xl font-bold text-white tracking-tighter drop-shadow-sm">42</span>
+<span class="text-sm font-medium text-gray-400 mt-1">Free Spots</span>
+</div>
+</div>
+<p class="text-white/80 text-sm font-medium px-4 py-2 bg-white/5 rounded-full backdrop-blur-sm border border-white/5 mt-2">
+                        28% of campus parking is free
+                    </p>
+</div>
+</section>
+<!-- Detailed Stats Grid -->
+<section class="grid grid-cols-3 gap-3">
+<div class="flex flex-col items-center justify-center p-4 rounded-2xl bg-white dark:bg-[#1c1c36] border border-gray-100 dark:border-white/5 shadow-sm">
+<p class="text-gray-500 dark:text-gray-400 text-xs font-medium mb-1">Total</p>
+<p class="text-gray-900 dark:text-white text-2xl font-bold">150</p>
+</div>
+<div class="flex flex-col items-center justify-center p-4 rounded-2xl bg-white dark:bg-[#1c1c36] border border-gray-100 dark:border-white/5 shadow-sm">
+<div class="flex items-center gap-1.5 mb-1">
+<div class="w-1.5 h-1.5 rounded-full bg-success shadow-[0_0_5px_rgba(0,255,157,0.5)]"></div>
+<p class="text-success text-xs font-medium">Free</p>
+</div>
+<p class="text-gray-900 dark:text-white text-2xl font-bold">42</p>
+</div>
+<div class="flex flex-col items-center justify-center p-4 rounded-2xl bg-white dark:bg-[#1c1c36] border border-gray-100 dark:border-white/5 shadow-sm">
+<div class="flex items-center gap-1.5 mb-1">
+<div class="w-1.5 h-1.5 rounded-full bg-error shadow-[0_0_5px_rgba(255,46,46,0.5)]"></div>
+<p class="text-error text-xs font-medium">Busy</p>
+</div>
+<p class="text-gray-900 dark:text-white text-2xl font-bold">108</p>
+</div>
+</section>
+<!-- Zones List -->
+<section class="flex flex-col gap-4 mb-20">
+<div class="flex items-center justify-between px-1">
+<h3 class="text-gray-900 dark:text-white text-lg font-bold">Parking Zones</h3>
+<button class="text-primary text-sm font-semibold">View All</button>
+</div>
+<!-- Zone Item 1 -->
+<div class="p-4 rounded-2xl bg-white dark:bg-[#1c1c36] border border-gray-100 dark:border-white/5 shadow-sm active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-center mb-3">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">local_parking</span>
+</div>
+<div>
+<h4 class="text-gray-900 dark:text-white text-base font-bold">North Lot</h4>
+<p class="text-gray-500 dark:text-gray-400 text-xs">Main Entrance</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-success font-bold text-lg">18</p>
+<p class="text-gray-500 dark:text-gray-400 text-[10px] uppercase">Available</p>
+</div>
+</div>
+<!-- Custom Progress Bar -->
+<div class="h-2 w-full bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full relative" style="width: 45%;">
+<div class="absolute inset-0 bg-gradient-to-r from-transparent to-white/20"></div>
+</div>
+</div>
+</div>
+<!-- Zone Item 2 -->
+<div class="p-4 rounded-2xl bg-white dark:bg-[#1c1c36] border border-gray-100 dark:border-white/5 shadow-sm active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-center mb-3">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">garage</span>
+</div>
+<div>
+<h4 class="text-gray-900 dark:text-white text-base font-bold">Library Garage</h4>
+<p class="text-gray-500 dark:text-gray-400 text-xs">Level B1 - B2</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-error font-bold text-lg">4</p>
+<p class="text-gray-500 dark:text-gray-400 text-[10px] uppercase">Critical</p>
+</div>
+</div>
+<!-- Custom Progress Bar -->
+<div class="h-2 w-full bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
+<div class="h-full bg-error rounded-full relative" style="width: 92%;">
+<div class="absolute inset-0 bg-gradient-to-r from-transparent to-white/20"></div>
+</div>
+</div>
+</div>
+<!-- Zone Item 3 -->
+<div class="p-4 rounded-2xl bg-white dark:bg-[#1c1c36] border border-gray-100 dark:border-white/5 shadow-sm active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-center mb-3">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">electric_car</span>
+</div>
+<div>
+<h4 class="text-gray-900 dark:text-white text-base font-bold">EV Station</h4>
+<p class="text-gray-500 dark:text-gray-400 text-xs">East Wing</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-success font-bold text-lg">12</p>
+<p class="text-gray-500 dark:text-gray-400 text-[10px] uppercase">Available</p>
+</div>
+</div>
+<!-- Custom Progress Bar -->
+<div class="h-2 w-full bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full relative" style="width: 60%;">
+<div class="absolute inset-0 bg-gradient-to-r from-transparent to-white/20"></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button Area -->
+<div class="fixed bottom-24 left-0 right-0 px-6 max-w-md mx-auto z-20 pointer-events-none">
+<button class="pointer-events-auto w-full bg-primary hover:bg-blue-700 text-white font-bold h-14 rounded-full shadow-[0_8px_20px_rgba(13,13,242,0.4)] flex items-center justify-center gap-3 transform transition hover:scale-[1.02] active:scale-[0.98]">
+<span class="material-symbols-outlined">calendar_clock</span>
+                Book Parking Slot
+            </button>
+</div>
+<!-- Bottom Navigation -->
+<nav class="sticky bottom-0 z-30 bg-white dark:bg-[#16162c] border-t border-gray-100 dark:border-white/5 pb-5 pt-3 px-6">
+<ul class="flex justify-between items-center">
+<li>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined fill-1">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+</li>
+<li>
+<a class="flex flex-col items-center gap-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="text-[10px] font-medium">Map</span>
+</a>
+</li>
+<li class="w-12"></li> <!-- Spacer for FAB visually if needed, though FAB is higher -->
+<li>
+<a class="flex flex-col items-center gap-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span class="text-[10px] font-medium">Bookings</span>
+</a>
+</li>
+<li>
+<a class="flex flex-col items-center gap-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</body></html>

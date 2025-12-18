@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Student Login &amp; Registration</title>
+<!-- Google Fonts: Spline Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#0d0df2",
+              "background-light": "#f5f5f8",
+              "background-dark": "#101022",
+              "surface-dark": "#1c1c2e",
+              "surface-light": "#ffffff",
+            },
+            fontFamily: {
+              "display": ["Spline Sans", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        /* Custom Scrollbar hide for sleek look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased selection:bg-primary selection:text-white">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto shadow-2xl">
+<!-- Hero Image Section -->
+<div class="relative w-full h-64 overflow-hidden rounded-b-[3rem] shadow-lg z-10">
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark/90 to-transparent z-10"></div>
+<div class="w-full h-full bg-center bg-no-repeat bg-cover transform scale-105" data-alt="Abstract neon blue futuristic car wireframe in dark environment" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuByxzqT4MU7DUF3YobeOB0Q3sKY2tS7Ube_SQGaFIm3jtnqy0Y1mZMtfLR5NhuFvgWqBQFbzpJCcQt6CNlOEdgsHDULQcVA--GHoWI7ZzP6AQMFhnPWq8ssW4LFPA2jkAiZctSrDLHxf5IuoLVEYyW6EGYC1P_d_P7puPquaLdkkFQSCFosJ9VZljNCdR_pceUA64N3O08v1O-U7MMlxgBlxp1QJ9zgMqQfV3ze0ro5F8QjKG-X_YVRIUQD5irjNhpWvKHnwqM95-w");'>
+</div>
+<!-- Branding overlay -->
+<div class="absolute bottom-0 left-0 w-full p-6 z-20 flex flex-col items-center text-center">
+<div class="h-16 w-16 bg-primary/20 backdrop-blur-md rounded-2xl flex items-center justify-center mb-4 border border-primary/50 shadow-[0_0_15px_rgba(13,13,242,0.5)]">
+<span class="material-symbols-outlined text-primary text-[40px]">local_parking</span>
+</div>
+<h1 class="text-white tracking-tight text-[32px] font-bold leading-tight">Park &amp; Go</h1>
+<p class="text-slate-300 text-base font-medium leading-normal pt-2">Find your spot in seconds.</p>
+</div>
+</div>
+<!-- Main Content Area -->
+<div class="flex-1 px-6 py-8 flex flex-col gap-6">
+<!-- Segmented Control / Tab Switcher -->
+<div class="flex p-1 bg-surface-light dark:bg-surface-dark rounded-full shadow-inner border border-slate-200 dark:border-slate-800/50">
+<label class="cursor-pointer flex-1 relative">
+<input checked="" class="peer sr-only" name="auth_mode" type="radio" value="login"/>
+<div class="h-10 w-full flex items-center justify-center rounded-full text-sm font-semibold text-slate-500 dark:text-slate-400 peer-checked:bg-primary peer-checked:text-white peer-checked:shadow-md transition-all duration-300 z-10 relative">
+                        Login
+                    </div>
+</label>
+<label class="cursor-pointer flex-1 relative">
+<input class="peer sr-only" name="auth_mode" type="radio" value="register"/>
+<div class="h-10 w-full flex items-center justify-center rounded-full text-sm font-semibold text-slate-500 dark:text-slate-400 peer-checked:bg-primary peer-checked:text-white peer-checked:shadow-md transition-all duration-300 z-10 relative">
+                        Register
+                    </div>
+</label>
+</div>
+<!-- Form Fields -->
+<form class="flex flex-col gap-4 mt-2">
+<!-- Student ID Input -->
+<div class="relative group">
+<div class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">badge</span>
+</div>
+<input class="form-input flex w-full rounded-full border-transparent bg-surface-light dark:bg-surface-dark focus:border-primary focus:ring-0 focus:bg-white dark:focus:bg-[#23233b] h-14 pl-12 pr-4 text-base font-normal placeholder:text-slate-400 dark:placeholder:text-slate-500 text-slate-900 dark:text-white shadow-sm transition-all duration-200" placeholder="Student ID or Email" type="text"/>
+</div>
+<!-- Password Input -->
+<div class="relative group">
+<div class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">lock</span>
+</div>
+<input class="form-input flex w-full rounded-full border-transparent bg-surface-light dark:bg-surface-dark focus:border-primary focus:ring-0 focus:bg-white dark:focus:bg-[#23233b] h-14 pl-12 pr-12 text-base font-normal placeholder:text-slate-400 dark:placeholder:text-slate-500 text-slate-900 dark:text-white shadow-sm transition-all duration-200" placeholder="Password" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+<!-- Forgot Password Link -->
+<div class="flex justify-end px-2">
+<a class="text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors" href="#">
+                        Forgot Password?
+                    </a>
+</div>
+<!-- Primary Action Button -->
+<button class="w-full h-14 mt-4 bg-primary hover:bg-blue-700 text-white rounded-full font-bold text-lg shadow-[0_4px_14px_0_rgba(13,13,242,0.39)] hover:shadow-[0_6px_20px_rgba(13,13,242,0.23)] hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center gap-2" type="button">
+<span>Start Parking</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</form>
+<!-- Social Login Divider -->
+<div class="relative flex py-2 items-center">
+<div class="flex-grow border-t border-slate-300 dark:border-slate-700"></div>
+<span class="flex-shrink-0 mx-4 text-slate-400 text-sm font-medium">Or continue with</span>
+<div class="flex-grow border-t border-slate-300 dark:border-slate-700"></div>
+</div>
+<!-- Social Buttons -->
+<div class="flex justify-center gap-4">
+<button class="h-12 w-12 rounded-full bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-700 flex items-center justify-center hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<img alt="Google" class="w-6 h-6" data-alt="Google Logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMKps5fsPQMoBMA-iUFcMYTEspUNlWAX55-2YY_cwrX70a_DqHJiNr2uZ7QKK7Fv15KWC2RihUK48KlW8pFeChG4K1KgRFlMpF7mPoMy8iwCaukEkvmW7_tz2dPY7RG1GzPujyzTsBeOHYwj3B5jNf-CV9V5VmoP4rM2rkEbtRVV6hI_X_77yoVMA3P325om49svOBJEezC82let_Gau9JJl5OSbcKxbjHpzAgXdug_3tkU5RZnX-MHlQmsYA-JdTYn8EJDMyJqIw"/>
+</button>
+<button class="h-12 w-12 rounded-full bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-700 flex items-center justify-center hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-slate-900 dark:text-white">
+<span class="material-symbols-outlined">school</span>
+</button>
+<button class="h-12 w-12 rounded-full bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-700 flex items-center justify-center hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-slate-900 dark:text-white">
+<span class="material-symbols-outlined">fingerprint</span>
+</button>
+</div>
+</div>
+<!-- Footer -->
+<div class="p-6 text-center">
+<p class="text-slate-500 dark:text-slate-400 text-sm">
+                Don't have an account? 
+                <a class="font-bold text-primary hover:text-blue-400 ml-1" href="#">Register Now</a>
+</p>
+</div>
+</div>
+</body></html>

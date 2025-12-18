@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Booking Slot</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d0df2",
+                        "background-light": "#f5f5f8",
+                        "background-dark": "#101022",
+                        "surface-dark": "#1c1c33",
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased overflow-hidden select-none">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-hidden max-w-md mx-auto shadow-2xl">
+<!-- Header -->
+<div class="flex items-center px-4 py-4 justify-between bg-background-light dark:bg-background-dark z-20 shrink-0">
+<button class="text-slate-900 dark:text-white flex size-10 shrink-0 items-center justify-center rounded-full active:bg-slate-200 dark:active:bg-surface-dark transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-10">Book Your Spot</h2>
+</div>
+<!-- Main Scrollable Content -->
+<div class="flex-1 overflow-y-auto no-scrollbar pb-32">
+<!-- Map Visualization -->
+<div class="px-4 py-2">
+<div class="relative w-full aspect-[16/9] rounded-xl overflow-hidden shadow-lg group">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="Overhead view of a modern parking lot with marked spaces and green landscaping" data-location="University Campus Zone B" style='background-image: url("https://placeholder.pics/svg/300");'>
+</div>
+<!-- Overlay Gradient -->
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark/90 via-transparent to-transparent"></div>
+<!-- Live Indicators on Map -->
+<div class="absolute bottom-3 left-4 flex items-center gap-2">
+<div class="flex items-center gap-1.5 bg-surface-dark/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+</span>
+<span class="text-xs font-semibold text-white">Zone B Live</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Status Text -->
+<p class="text-primary dark:text-[#9090cb] text-sm font-medium leading-normal py-2 px-4 text-center">
+                🟢 4 Slots Available in Zone B
+            </p>
+<!-- Slot Selection Grid -->
+<div class="px-4 pt-2 pb-6">
+<div class="flex items-center justify-between mb-3">
+<h3 class="text-slate-900 dark:text-white tracking-tight text-lg font-bold">Select Slot</h3>
+<span class="text-xs text-slate-500 dark:text-slate-400">Level 1</span>
+</div>
+<div class="grid grid-cols-4 gap-3">
+<!-- Occupied Slot -->
+<button class="group flex flex-col items-center justify-center h-20 rounded-2xl bg-slate-200 dark:bg-surface-dark border border-transparent opacity-50 cursor-not-allowed" disabled="">
+<span class="text-xs font-medium text-slate-400 mb-1">A-01</span>
+<span class="material-symbols-outlined text-slate-400 text-[24px]">directions_car</span>
+</button>
+<!-- Available Slot -->
+<button class="group relative flex flex-col items-center justify-center h-20 rounded-2xl bg-white dark:bg-surface-dark border border-slate-200 dark:border-white/10 active:scale-95 transition-all duration-200 hover:border-primary/50">
+<span class="text-xs font-medium text-slate-500 dark:text-slate-300 mb-1">A-02</span>
+<div class="h-6 w-12 border-2 border-dashed border-slate-300 dark:border-slate-600 rounded flex items-center justify-center">
+<span class="text-[10px] text-slate-400">Empty</span>
+</div>
+</button>
+<!-- Selected Slot -->
+<button class="group relative flex flex-col items-center justify-center h-20 rounded-2xl bg-primary text-white shadow-lg shadow-primary/30 transform scale-105 ring-2 ring-primary ring-offset-2 ring-offset-background-light dark:ring-offset-background-dark transition-all">
+<div class="absolute -top-2 -right-2 bg-white text-primary rounded-full p-0.5 shadow-sm">
+<span class="material-symbols-outlined text-[14px] font-bold">check</span>
+</div>
+<span class="text-xs font-bold mb-1 opacity-90">A-03</span>
+<span class="material-symbols-outlined text-[24px]">local_parking</span>
+</button>
+<!-- Available Slot -->
+<button class="group relative flex flex-col items-center justify-center h-20 rounded-2xl bg-white dark:bg-surface-dark border border-slate-200 dark:border-white/10 active:scale-95 transition-all duration-200 hover:border-primary/50">
+<span class="text-xs font-medium text-slate-500 dark:text-slate-300 mb-1">A-04</span>
+<div class="h-6 w-12 border-2 border-dashed border-slate-300 dark:border-slate-600 rounded flex items-center justify-center">
+<span class="text-[10px] text-slate-400">Empty</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Date Picker -->
+<div class="px-4 pb-6">
+<h3 class="text-slate-900 dark:text-white tracking-tight text-lg font-bold mb-3">Date</h3>
+<div class="bg-white dark:bg-surface-dark rounded-2xl p-4 shadow-sm border border-slate-100 dark:border-white/5">
+<div class="flex items-center justify-between mb-4">
+<button class="p-1 hover:bg-slate-100 dark:hover:bg-white/10 rounded-full transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-white text-sm">chevron_left</span>
+</button>
+<p class="text-slate-900 dark:text-white text-sm font-bold">October 2023</p>
+<button class="p-1 hover:bg-slate-100 dark:hover:bg-white/10 rounded-full transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-white text-sm">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-7 gap-y-2 mb-2">
+<div class="text-center text-[10px] font-bold text-slate-400 uppercase tracking-wider">S</div>
+<div class="text-center text-[10px] font-bold text-slate-400 uppercase tracking-wider">M</div>
+<div class="text-center text-[10px] font-bold text-slate-400 uppercase tracking-wider">T</div>
+<div class="text-center text-[10px] font-bold text-slate-400 uppercase tracking-wider">W</div>
+<div class="text-center text-[10px] font-bold text-slate-400 uppercase tracking-wider">T</div>
+<div class="text-center text-[10px] font-bold text-slate-400 uppercase tracking-wider">F</div>
+<div class="text-center text-[10px] font-bold text-slate-400 uppercase tracking-wider">S</div>
+</div>
+<div class="grid grid-cols-7 gap-y-1 justify-items-center">
+<!-- Empty cells for offset -->
+<span></span><span></span><span></span>
+<!-- Days -->
+<button class="h-8 w-8 flex items-center justify-center rounded-full text-sm text-slate-600 dark:text-slate-300">1</button>
+<button class="h-8 w-8 flex items-center justify-center rounded-full text-sm text-slate-600 dark:text-slate-300">2</button>
+<button class="h-8 w-8 flex items-center justify-center rounded-full text-sm text-slate-600 dark:text-slate-300">3</button>
+<button class="h-8 w-8 flex items-center justify-center rounded-full text-sm text-slate-600 dark:text-slate-300">4</button>
+<button class="h-8 w-8 flex items-center justify-center rounded-full text-sm bg-primary text-white shadow-md shadow-primary/30 font-bold">5</button>
+<button class="h-8 w-8 flex items-center justify-center rounded-full text-sm text-slate-600 dark:text-slate-300">6</button>
+<button class="h-8 w-8 flex items-center justify-center rounded-full text-sm text-slate-600 dark:text-slate-300">7</button>
+</div>
+</div>
+</div>
+<!-- Start Time -->
+<div class="px-4 pb-6">
+<h3 class="text-slate-900 dark:text-white tracking-tight text-lg font-bold mb-3">Start Time</h3>
+<div class="flex gap-3 overflow-x-auto no-scrollbar pb-2">
+<button class="flex-shrink-0 px-5 py-2.5 rounded-full bg-white dark:bg-surface-dark border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 text-sm font-medium whitespace-nowrap hover:border-primary transition-colors">
+                        14:00
+                    </button>
+<button class="flex-shrink-0 px-5 py-2.5 rounded-full bg-primary text-white text-sm font-bold whitespace-nowrap shadow-lg shadow-primary/20">
+                        14:30
+                    </button>
+<button class="flex-shrink-0 px-5 py-2.5 rounded-full bg-white dark:bg-surface-dark border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 text-sm font-medium whitespace-nowrap hover:border-primary transition-colors">
+                        15:00
+                    </button>
+<button class="flex-shrink-0 px-5 py-2.5 rounded-full bg-white dark:bg-surface-dark border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 text-sm font-medium whitespace-nowrap hover:border-primary transition-colors">
+                        15:30
+                    </button>
+<button class="flex-shrink-0 px-5 py-2.5 rounded-full bg-white dark:bg-surface-dark border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 text-sm font-medium whitespace-nowrap hover:border-primary transition-colors">
+                        16:00
+                    </button>
+</div>
+</div>
+<!-- Duration Slider -->
+<div class="px-4 pb-4">
+<div class="flex items-center justify-between mb-3">
+<h3 class="text-slate-900 dark:text-white tracking-tight text-lg font-bold">Duration</h3>
+<span class="text-primary font-bold text-base">2 Hours</span>
+</div>
+<div class="bg-white dark:bg-surface-dark rounded-2xl p-4 border border-slate-100 dark:border-white/5">
+<div class="relative w-full h-8 flex items-center">
+<div class="absolute w-full h-1 bg-slate-200 dark:bg-slate-700 rounded-full"></div>
+<div class="absolute w-1/3 h-1 bg-primary rounded-full"></div>
+<!-- Thumb -->
+<div class="absolute left-1/3 h-6 w-6 bg-white rounded-full shadow-md border-2 border-primary cursor-pointer transform -translate-x-1/2 hover:scale-110 transition-transform"></div>
+<!-- Ticks -->
+<div class="absolute w-full flex justify-between px-1 mt-6">
+<span class="text-[10px] text-slate-400 font-medium">1h</span>
+<span class="text-[10px] text-slate-400 font-medium">2h</span>
+<span class="text-[10px] text-slate-400 font-medium">3h</span>
+<span class="text-[10px] text-slate-400 font-medium">4h</span>
+<span class="text-[10px] text-slate-400 font-medium">All Day</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Action Footer -->
+<div class="absolute bottom-0 w-full bg-white/80 dark:bg-[#101023]/90 backdrop-blur-lg border-t border-slate-200 dark:border-white/5 p-4 pb-6 z-30">
+<div class="flex flex-col gap-3">
+<!-- Price Pill -->
+<div class="flex items-center justify-between px-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">school</span>
+<span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Student Pass Applied</span>
+</div>
+<div class="flex items-center gap-2 bg-green-500/10 px-3 py-1 rounded-full border border-green-500/20">
+<span class="text-green-600 dark:text-green-400 text-xs font-bold uppercase tracking-wide">Free</span>
+</div>
+</div>
+<!-- Confirm Button -->
+<button class="relative w-full bg-primary hover:bg-blue-700 text-white font-bold h-14 rounded-full shadow-lg shadow-primary/25 active:scale-[0.98] transition-all flex items-center justify-center group overflow-hidden">
+<span class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></span>
+<span class="flex items-center gap-2 z-10">
+                        Confirm Booking
+                        <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

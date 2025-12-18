@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smart Campus Parking Splash</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d0df2",
+                        "background-light": "#f5f5f8",
+                        "background-dark": "#101022",
+                        "status-green": "#22c55e",
+                        "status-red": "#ef4444",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "Noto Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Custom animation for the IoT pulse effect */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+        .animate-pulse-ring {
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        .animate-pulse-ring-delayed {
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            animation-delay: 1s;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark h-screen w-full font-display antialiased overflow-hidden selection:bg-primary selection:text-white">
+<!-- Main Container -->
+<div class="relative flex h-full min-h-screen w-full flex-col justify-between bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden">
+<!-- Background Decor -->
+<div class="absolute top-0 left-0 w-full h-[60vh] bg-gradient-to-b from-[#1a1a35] to-transparent opacity-50 pointer-events-none"></div>
+<!-- Top Spacer -->
+<div class="h-10"></div>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col items-center justify-center px-6 z-10 w-full max-w-md mx-auto">
+<!-- Illustration Section (Modified HeaderImage) -->
+<div class="@container w-full mb-10 relative flex justify-center">
+<div class="relative w-64 h-64 flex items-center justify-center">
+<!-- Circular Map Background -->
+<div class="absolute inset-0 rounded-full overflow-hidden bg-[#1a1a35] border border-white/5 shadow-2xl shadow-primary/20">
+<div class="w-full h-full opacity-30 mix-blend-overlay bg-cover bg-center" data-alt="Abstract dark gradient texture representing smart city map data" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCVib5VtWLtygb-N9tT-i0XTIZLmrmMx0Ap7yJW2IF4YqR6wiRzKKqC9b5P6-l45YX8o1iHgrHRyGSfdzYs9Zhj1NNjD8vdBM_TPn1zErJfyboeJyCKeOyv5IOk7RV_MlGfRDUegZAUtNsuP-I9gBPiL6kn8ohGiOoIqhqzltmaQ9B9luHmD81_d73KuZhbX82xvAR3Wqyeqql-6oumKGYNKleAU9MfMSzTZG_0U_MUUQWNieq0GruP6j-QRcuzjIdsnpTw077kFKY');">
+</div>
+</div>
+<!-- Radar/Pulse Effect -->
+<div class="absolute inset-0 border border-primary/20 rounded-full"></div>
+<div class="absolute inset-4 border border-primary/10 rounded-full border-dashed"></div>
+<!-- Central Campus Icon -->
+<div class="relative z-20 flex flex-col items-center justify-center w-24 h-24 bg-background-dark rounded-full border-4 border-[#1a1a35] shadow-lg">
+<span class="material-symbols-outlined text-primary text-5xl">school</span>
+</div>
+<!-- IoT Node 1: Occupied Parking (Red) -->
+<div class="absolute top-8 right-8 z-20 flex flex-col items-center">
+<div class="relative flex items-center justify-center mb-1">
+<div class="absolute w-full h-full bg-status-red rounded-full animate-pulse-ring-delayed"></div>
+<div class="w-2.5 h-2.5 bg-status-red rounded-full shadow-[0_0_8px_rgba(239,68,68,0.6)]"></div>
+</div>
+<div class="bg-[#1a1a35]/90 backdrop-blur px-2 py-1 rounded-full border border-white/5 flex items-center gap-1 shadow-lg">
+<span class="material-symbols-outlined text-white text-[12px]">local_parking</span>
+<span class="text-[8px] text-white font-bold tracking-wider">FULL</span>
+</div>
+<!-- Connection Line -->
+<div class="absolute top-6 left-0 w-12 h-[1px] bg-gradient-to-l from-status-red/50 to-transparent rotate-45 origin-left -z-10"></div>
+</div>
+<!-- IoT Node 2: Available Parking (Green) -->
+<div class="absolute bottom-10 left-6 z-20 flex flex-col items-center">
+<div class="relative flex items-center justify-center mb-1">
+<div class="absolute w-full h-full bg-status-green rounded-full animate-pulse-ring"></div>
+<div class="w-2.5 h-2.5 bg-status-green rounded-full shadow-[0_0_8px_rgba(34,197,94,0.6)]"></div>
+</div>
+<div class="bg-[#1a1a35]/90 backdrop-blur px-2 py-1 rounded-full border border-white/5 flex items-center gap-1 shadow-lg">
+<span class="material-symbols-outlined text-white text-[12px]">local_parking</span>
+<span class="text-[8px] text-white font-bold tracking-wider">OPEN</span>
+</div>
+<!-- Connection Line -->
+<div class="absolute bottom-6 right-0 w-12 h-[1px] bg-gradient-to-r from-status-green/50 to-transparent -rotate-45 origin-right -z-10"></div>
+</div>
+<!-- Extra decorative nodes -->
+<div class="absolute top-4 left-1/2 w-1 h-1 bg-white/20 rounded-full"></div>
+<div class="absolute bottom-6 right-1/2 w-1 h-1 bg-white/20 rounded-full"></div>
+</div>
+</div>
+<!-- Text Content -->
+<div class="flex flex-col items-center text-center space-y-2">
+<!-- HeadlineText -->
+<h1 class="text-white tracking-tight text-[32px] font-bold leading-tight">
+                    Smart Campus <span class="text-primary">Parking</span>
+</h1>
+<!-- BodyText -->
+<p class="text-gray-400 text-base font-normal leading-normal px-4 max-w-xs">
+                    Real-time Parking Monitoring <br/>&amp; Booking
+                </p>
+</div>
+</div>
+<!-- Bottom Section: Progress -->
+<div class="w-full max-w-md mx-auto px-8 pb-12 z-10 flex flex-col gap-3">
+<!-- Status Text -->
+<div class="flex justify-between items-end px-1">
+<span class="text-white/60 text-xs font-medium tracking-wider uppercase">System Check</span>
+<span class="text-primary text-sm font-bold">100%</span>
+</div>
+<!-- ProgressBar Component Modified -->
+<div class="rounded-full bg-[#1a1a35] h-1.5 w-full overflow-hidden relative">
+<div class="absolute top-0 left-0 h-full bg-primary rounded-full w-full origin-left animate-[grow_1.5s_ease-out_forwards]"></div>
+<!-- Shine effect on bar -->
+<div class="absolute top-0 left-0 h-full w-full bg-gradient-to-r from-transparent via-white/20 to-transparent animate-[shimmer_2s_infinite]"></div>
+</div>
+<p class="text-center text-white/20 text-[10px] pt-4 font-mono">v2.4.0 • Secure IoT Connection</p>
+</div>
+</div>
+<style>
+        @keyframes grow {
+            0% { transform: scaleX(0); }
+            30% { transform: scaleX(0.4); }
+            70% { transform: scaleX(0.6); }
+            100% { transform: scaleX(1); }
+        }
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+    </style>
+</body></html>
