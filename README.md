@@ -76,13 +76,13 @@ The system consists of:
 The interface and system visualization were designed using Figma.
 
 🔗 **Figma Design Link:**  
-[https://figma.com/your-smart-parking-design-link](https://figma.com/your-smart-parking-design-link)
+[https://figma.com/your-smart-parking-design-link](https://www.figma.com/design/7RUXmXc7L6wLmQdDr3tRp9/Smart-Campus-Parking-Splash?node-id=0-1&t=xjKbw16nGBdhDs6J-1)
 
 ---
 
 ## 🖼️ Project Preview
 
-![Smart Parking System Diagram]([images/system-diagram.png](https://github.com/J13PhantomByte/Smart-Campus-Parking-Splash/blob/juan/PARKING.png)
+![screenshot|595](https://github.com/J13PhantomByte/Smart-Campus-Parking-Splash/blob/juan/PARKING.png)
 
 ---
 
