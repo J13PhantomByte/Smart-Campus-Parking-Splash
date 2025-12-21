@@ -81,10 +81,8 @@ The interface and system visualization were designed using Figma.
 ---
 
 ## 🖼️ Project Preview
-> Add your design images or prototype photos below.
 
-![Smart Parking System Diagram](images/system-diagram.png)
-![Parking UI Display](images/ui-display.png)
+![Smart Parking System Diagram]([images/system-diagram.png](https://github.com/J13PhantomByte/Smart-Campus-Parking-Splash/blob/juan/PARKING.png)
 
 ---
 
